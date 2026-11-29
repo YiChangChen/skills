@@ -1,0 +1,79 @@
+<!--
+  integration-test-gen: required additions to pom.xml (verified with Spring Boot 4.1.3 / Spring Batch 6.0.6).
+  Add only what is missing. Testcontainers and Spring Batch versions are managed by the Spring Boot BOM.
+  Markers: [API] web endpoints, [BATCH] Spring Batch jobs, [EXTERNAL] external HTTP services.
+  Keep the blocks between the "[X] begin" and "[X] end" comments that apply, delete the others,
+  and delete the marker comments. A batch-only project drops both [API] blocks (property + rest-assured).
+-->
+
+<!-- <properties> -->
+<!-- [API] begin -->
+<rest-assured.version>6.3.0</rest-assured.version>
+<!-- [API] end -->
+<!-- [EXTERNAL] begin -->
+<wiremock.version>3.13.2</wiremock.version>
+<!-- [EXTERNAL] end -->
+
+<!-- <dependencies> -->
+<!-- integration-test-gen: begin -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-testcontainers</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.testcontainers</groupId>
+    <artifactId>testcontainers-junit-jupiter</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.testcontainers</groupId>
+    <artifactId>testcontainers-oracle-free</artifactId>
+    <scope>test</scope>
+</dependency>
+<!-- [API] begin -->
+<dependency>
+    <groupId>io.rest-assured</groupId>
+    <artifactId>rest-assured</artifactId>
+    <version>${rest-assured.version}</version>
+    <scope>test</scope>
+</dependency>
+<!-- [API] end -->
+<!-- [BATCH] begin: provides spring-batch-test (JobOperatorTestUtils) -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-batch-jdbc-test</artifactId>
+    <scope>test</scope>
+</dependency>
+<!-- [BATCH] end -->
+<!-- [EXTERNAL] begin -->
+<dependency>
+    <groupId>org.wiremock</groupId>
+    <artifactId>wiremock-standalone</artifactId>
+    <version>${wiremock.version}</version>
+    <scope>test</scope>
+</dependency>
+<!-- [EXTERNAL] end -->
+<!-- integration-test-gen: end -->
+
+<!-- <build><plugins> (spring-boot-starter-parent already configures the executions) -->
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-failsafe-plugin</artifactId>
+</plugin>
+
+<!-- If the project imports spring-boot-dependencies instead of using the parent, use: -->
+<!--
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-failsafe-plugin</artifactId>
+    <executions>
+        <execution>
+            <goals>
+                <goal>integration-test</goal>
+                <goal>verify</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+-->
